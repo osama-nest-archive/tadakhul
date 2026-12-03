@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نموذج امتحان التدخل المبكر</title>
+<meta name="description" content="الفصول الثلاثة الأولى مع إضافات الجزء الثاني · 20 سؤال اختياري">
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#1c1b19; --ink2:#6b6862; --line:#e2dfd8;
+  --teal:#0f766e; --teal-soft:#e6f2f0; --red:#b42318;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif;line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+header.top{padding:8px 0 16px;border-bottom:1px solid var(--line);margin-bottom:20px}
+h1{font-size:24px;margin:0 0 6px;line-height:1.4}
+h2{font-size:19px;margin:0 0 10px}
+.sub{color:var(--ink2);font-size:14px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 16px;margin-bottom:14px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:4px 0 10px}
+.bar>div{height:100%;background:var(--teal);transition:width .2s}
+.meta{color:var(--ink2);font-size:13px;margin:0 0 12px}
+.chap{display:inline-block;background:var(--teal-soft);color:var(--teal);border-radius:6px;
+  padding:2px 8px;font-size:12px;margin-bottom:10px}
+.q{font-weight:600;font-size:18px;line-height:1.8;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:right;width:100%;
+  min-height:52px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;
+  background:#fff;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.opt:hover{border-color:#c9c5bb}
+.opt[aria-pressed="true"]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);background:var(--teal-soft);font-weight:600}
+.let{color:var(--ink2);min-width:20px;font-weight:700}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button.btn{font:inherit;font-size:15px;padding:11px 18px;border-radius:8px;cursor:pointer;
+  border:1px solid var(--line);background:#fff;color:var(--ink);min-height:46px}
+button.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+button.btn:disabled{opacity:.45;cursor:default}
+details.map{margin-top:6px}
+summary{cursor:pointer;font-weight:600;padding:8px 0;min-height:44px;display:flex;align-items:center}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dot{width:40px;height:40px;border:1px solid var(--line);border-radius:8px;background:#fff;
+  color:var(--ink2);font:inherit;font-size:12px;cursor:pointer}
+.dot.done{background:var(--teal-soft);color:var(--teal);border-color:#bfdcd7}
+.dot.cur{border-color:var(--ink);color:var(--ink);font-weight:700}
+.score{font-size:52px;font-weight:700;margin:0;line-height:1.2;direction:ltr;unicode-bidi:isolate;text-align:right}
+.pct{color:var(--ink2);margin:0 0 14px}
+.secs{display:grid;gap:6px;margin:14px 0}
+.sec{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sec b{direction:ltr;unicode-bidi:isolate}
+.wrong{padding:14px 0;border-bottom:1px solid var(--line)}
+.wrong:last-child{border-bottom:0}
+.wq{font-weight:600;margin:6px 0}
+.bad{color:var(--red);margin:6px 0;font-size:15px}
+.good{color:var(--teal);font-weight:600;margin:6px 0;font-size:15px}
+.note{background:var(--teal-soft);border-radius:8px;padding:12px;color:var(--teal);font-size:14px}
+footer{color:var(--ink2);font-size:12px;text-align:center;margin-top:24px}
+@media (max-width:420px){ h1{font-size:21px} .q{font-size:17px} .wrap{padding:14px 12px 44px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>نموذج امتحان التدخل المبكر</h1>
+    <p class="sub">الفصول الثلاثة الأولى مع إضافات الجزء الثاني · 20 سؤال اختياري</p>
+  </header>
+  <div id="app"></div>
+  <footer>إجاباتك بتتحفظ على جهازك لحد ما تنهي.</footer>
+</div>
+<script>
+const QS = [{"q":"يشمل التدخل المبكر الأطفال منذ الولادة وحتى سن:","o":["تسع سنوات","ست سنوات","ثلاث سنوات","اثنتي عشرة سنة"],"a":1,"s":"الفصل الأول: المبادئ الأساسية"},{"q":"التعديل 99-457 الذي استحدث الجزء H للأطفال من الميلاد إلى 3 سنوات صدر عام:","o":["1975","1980","1994","1986"],"a":3,"s":"الفصل الأول: المبادئ الأساسية"},{"q":"التأخر النمائي يعني:","o":["إعاقة عقلية مؤكدة","مرضًا جسميًا مزمنًا","اضطرابًا سلوكيًا فقط","قصورًا أو تباطؤًا ملحوظًا في معدل النمو مقارنة بالأقران في مجال أو أكثر"],"a":3,"s":"الفصل الأول: المبادئ الأساسية"},{"q":"البرنامج التربوي الفردي (IEP) هو:","o":["اختبار ذكاء","وثيقة شفوية غير ملزمة","تقرير طبي فقط","وثيقة خطية رسمية تحدد مستوى الطفل وأهدافه وخدماته، غالبًا من سن 3 سنوات فأكثر"],"a":3,"s":"الفصل الأول: المبادئ الأساسية"},{"q":"مرحلة ما قبل التدخل تشمل:","o":["البرامج الانتقالية","الدمج التربوي","التشخيص وتقديم الخدمات","الوقاية والاكتشاف المبكر والمسوحات النمائية وأنظمة الإحالة"],"a":3,"s":"الفصل الأول: المبادئ الأساسية"},{"q":"خطوة التشخيص تهدف إلى معرفة:","o":["اسم الطفل وعنوانه","تكلفة البرنامج","رغبات الأسرة فقط","طبيعة المشكلة وأسبابها"],"a":3,"s":"الفصل الأول: المبادئ الأساسية"},{"q":"السبب الرئيسي للعمل بفريق متعدد التخصصات في التدخل المبكر:","o":["تقليل التكاليف","سرعة التشخيص فقط","تباين حاجات الطفل عبر مجالات النمو مما يستعصي على أخصائي واحد تغطيتها","تقليل عدد العاملين"],"a":2,"s":"الفصل الثاني: فريق العمل"},{"q":"الوظائف الأساسية الثلاث لفريق التدخل المبكر هي:","o":["الكشف والعلاج والجراحة","الإدارة والتمويل والإشراف","التقويم وتخطيط التدخل وتقديم الخدمة","التوعية والإعلام والتدريب"],"a":2,"s":"الفصل الثاني: فريق العمل"},{"q":"أفضل نماذج عمل الفريق في التدخل المبكر:","o":["العمل الفردي","بين التخصصات","عبر التخصصات","متعدد التخصصات"],"a":2,"s":"الفصل الثاني: فريق العمل"},{"q":"الاتجاه القائم على الأنشطة يجمع أفكار:","o":["سكنر وبياجيه وجون ديوي","ماسلو وروجرز","فرويد وأدلر ويونج","واطسون وثورندايك فقط"],"a":0,"s":"الفصل الثاني: فريق العمل"},{"q":"أولى المراحل النفسية للأسرة بعد معرفة إعاقة طفلها:","o":["التقبل","الصدمة","الغضب","الإنكار"],"a":1,"s":"الفصل الثالث: الأسرة والبرامج"},{"q":"الترتيب الصحيح للمراحل النفسية للأسرة:","o":["غضب-صدمة-إنكار-تقبل-ذنب","صدمة-غضب-إنكار-ذنب-تقبل","إنكار-صدمة-تقبل-غضب-ذنب","صدمة-إنكار-غضب-شعور بالذنب-تقبل"],"a":3,"s":"الفصل الثالث: الأسرة والبرامج"},{"q":"الوقاية الأولية تهدف إلى:","o":["منع حدوث الضعف أصلًا","منع تطور الضعف إلى عجز","التأهيل بعد الإعاقة","منع تفاقم العجز إلى إعاقة"],"a":0,"s":"الفصل الثالث: الأسرة والبرامج"},{"q":"خدمات التربية الخاصة والتأهيل والدمج الاجتماعي من إجراءات الوقاية:","o":["الثانوية","الوقائية العامة","الأولية","الثالثية"],"a":3,"s":"الفصل الثالث: الأسرة والبرامج"},{"q":"أولى خطوات التعليم الفردي المنظم:","o":["تحديد المهارة بلغة قابلة للملاحظة والقياس","تسجيل الاستجابة","اختيار الموقف","تقديم التعزيز"],"a":0,"s":"إضافات الجزء الثاني"},{"q":"التدخل القائم على اللعب يرى أن اللعب:","o":["ممنوع في التدخل","نشاط ثانوي","لغة الطفل الطبيعية","مضيعة للوقت"],"a":2,"s":"إضافات الجزء الثاني"},{"q":"النموذج البيئي المجتمعي يرى الطفل داخل دوائر:","o":["المستشفى فقط","المدرسة فقط","الأسرة والحضانة والمجتمع والسياسات","البيت فقط"],"a":2,"s":"إضافات الجزء الثاني"},{"q":"إطار الرعاية الحانية (Nurturing Care) أطلقته:","o":["منظمة العمل الدولية","منظمة الصحة العالمية واليونيسف","البنك الدولي","اليونسكو فقط"],"a":1,"s":"إضافات الجزء الثاني"},{"q":"من المصطلحات الأساسية: الأطفال الأكثر عرضة للخطر بعوامل:","o":["بيئية فقط","بيولوجية أو بيئية","بيولوجية فقط","لا شيء"],"a":1,"s":"أسئلة إضافية شاملة"},{"q":"الهدف التاسع من أهداف التدخل المبكر يتعلق بـ:","o":["الفنون","الرياضة","تعزيز نمو الأطفال بالعمل مع القائمين بالرعاية والأسر","اللغات"],"a":2,"s":"أسئلة إضافية شاملة"}];
+const LETTERS = ['أ','ب','ج','د'];
+const KEY = 'tad20.v1';
+const N = QS.length;
+const blank = () => new Array(N).fill(-1);
+let answers = blank(), pos = 0, done = false;
+
+try {
+  const raw = localStorage.getItem(KEY);
+  if (raw) { const s = JSON.parse(raw);
+    if (s && Array.isArray(s.answers) && s.answers.length === N) {
+      answers = s.answers; pos = s.pos || 0; done = !!s.done;
+    }
+  }
+} catch (e) {}
+
+function save() { try { localStorage.setItem(KEY, JSON.stringify({answers, pos, done})); } catch (e) {} }
+
+const app = document.getElementById('app');
+function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+function render() {
+  app.innerHTML = '';
+  if (done) return renderResult();
+  const q = QS[pos];
+  const answered = answers.filter(a => a >= 0).length;
+
+  const card = el('div', 'card');
+  card.appendChild(el('div', 'chap', q.s));
+  const bar = el('div', 'bar'); const fill = el('div'); fill.style.width = ((answered / N) * 100) + '%'; bar.appendChild(fill);
+  card.appendChild(bar);
+  card.appendChild(el('p', 'meta', 'سؤال ' + (pos + 1) + ' من ' + N + ' · أجبت على ' + answered));
+  card.appendChild(el('p', 'q', q.q));
+
+  const opts = el('div', 'opts');
+  q.o.forEach((t, k) => {
+    const b = el('button', 'opt'); b.type = 'button';
+    b.setAttribute('aria-pressed', answers[pos] === k ? 'true' : 'false');
+    b.appendChild(el('span', 'let', LETTERS[k]));
+    b.appendChild(el('span', '', t));
+    b.onclick = () => { answers[pos] = (answers[pos] === k ? -1 : k); save(); render(); };
+    opts.appendChild(b);
+  });
+  card.appendChild(opts);
+
+  const nav = el('div', 'nav');
+  const prev = el('button', 'btn', 'السابق'); prev.type = 'button'; prev.disabled = pos === 0;
+  prev.onclick = () => { pos--; save(); render(); };
+  nav.appendChild(prev);
+  if (pos < N - 1) {
+    const next = el('button', 'btn primary', 'التالي'); next.type = 'button';
+    next.onclick = () => { pos++; save(); render(); };
+    nav.appendChild(next);
+  } else {
+    const fin = el('button', 'btn primary', 'إنهاء وعرض النتيجة'); fin.type = 'button';
+    fin.onclick = () => { done = true; save(); render(); window.scrollTo(0, 0); };
+    nav.appendChild(fin);
+  }
+  card.appendChild(nav);
+  app.appendChild(card);
+
+  const mapCard = el('div', 'card');
+  const det = el('details', 'map');
+  det.appendChild(el('summary', '', 'كل الأسئلة'));
+  const dots = el('div', 'dots');
+  for (let k = 0; k < N; k++) {
+    const d = el('button', 'dot' + (answers[k] >= 0 ? ' done' : '') + (k === pos ? ' cur' : ''), String(k + 1));
+    d.type = 'button';
+    d.onclick = () => { pos = k; save(); render(); };
+    dots.appendChild(d);
+  }
+  det.appendChild(dots);
+  mapCard.appendChild(det);
+  const nav2 = el('div', 'nav');
+  const fin2 = el('button', 'btn', 'إنهاء الامتحان الآن (' + (N - answered) + ' بلا إجابة)');
+  fin2.type = 'button';
+  fin2.onclick = () => { done = true; save(); render(); window.scrollTo(0, 0); };
+  nav2.appendChild(fin2);
+  mapCard.appendChild(nav2);
+  app.appendChild(mapCard);
+}
+
+function renderResult() {
+  const wrong = QS.map((q, k) => ({q, k})).filter(o => answers[o.k] !== o.q.a);
+  const score = N - wrong.length;
+  const pct = Math.round((score / N) * 100);
+  const skipped = answers.filter(a => a < 0).length;
+
+  const card = el('div', 'card');
+  card.appendChild(el('p', 'score', score + ' / ' + N));
+  card.appendChild(el('p', 'pct', pct + '%' + (skipped ? ' · ' + skipped + ' سؤال بلا إجابة اتحسبت غلط' : '')));
+
+  const secs = Array.from(new Set(QS.map(q => q.s)));
+  const box = el('div', 'secs');
+  secs.forEach(s => {
+    const idx = QS.map((q, k) => (q.s === s ? k : -1)).filter(k => k >= 0);
+    const ok = idx.filter(k => answers[k] === QS[k].a).length;
+    const row = el('div', 'sec');
+    row.appendChild(el('span', '', s));
+    row.appendChild(el('b', '', ok + ' / ' + idx.length));
+    box.appendChild(row);
+  });
+  card.appendChild(box);
+
+  const nav = el('div', 'nav');
+  const retry = el('button', 'btn primary', 'إعادة من الأول'); retry.type = 'button';
+  retry.onclick = () => { answers = blank(); pos = 0; done = false; save(); render(); window.scrollTo(0, 0); };
+  const back = el('button', 'btn', 'الرجوع للأسئلة'); back.type = 'button';
+  back.onclick = () => { done = false; save(); render(); };
+  nav.appendChild(retry); nav.appendChild(back);
+  card.appendChild(nav);
+  app.appendChild(card);
+
+  const wcard = el('div', 'card');
+  wcard.appendChild(el('h2', '', 'الأسئلة الغلط (' + wrong.length + ')'));
+  if (!wrong.length) wcard.appendChild(el('p', 'note', 'كل الإجابات صح.'));
+  wrong.forEach(o => {
+    const d = el('div', 'wrong');
+    d.appendChild(el('div', 'chap', o.q.s));
+    d.appendChild(el('p', 'wq', (o.k + 1) + '. ' + o.q.q));
+    if (answers[o.k] >= 0) d.appendChild(el('p', 'bad', 'إجابتك: ' + LETTERS[answers[o.k]] + '. ' + o.q.o[answers[o.k]]));
+    else d.appendChild(el('p', 'bad', 'لم تُجب'));
+    d.appendChild(el('p', 'good', 'الصحيحة: ' + LETTERS[o.q.a] + '. ' + o.q.o[o.q.a]));
+    wcard.appendChild(d);
+  });
+  app.appendChild(wcard);
+}
+
+render();
+</script>
+</body>
+</html>
